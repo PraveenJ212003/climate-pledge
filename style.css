@@ -1,0 +1,351 @@
+/* Global Styles */
+body {
+    font-family: 'Roboto', sans-serif; /* Clean, modern font */
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e8f5e8 0%, #f0f8ff 100%); /* Soft green-blue gradient for eco-vibe */
+    color: #333; /* Dark text for readability */
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Hero Section with Enhanced Background and Animation */
+#hero {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.8) 0%, rgba(33, 150, 243, 0.8) 100%), /* Green-blue gradient fallback */
+               url('earth.jpg.png') center/cover no-repeat; /* Eco-image; download if missing */
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: heroFadeIn 2s ease-in-out; /* Smooth fade-in for section */
+}
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3); /* Darker overlay for better text contrast */
+    z-index: 1;
+}
+#hero h1, #hero p, #hero button {
+    position: relative;
+    z-index: 2;
+}
+#hero h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ffffff; /* Bright white for emphasis */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+}
+#hero p {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    color: #e8f5e8; /* Light green for subtext */
+}
+#hero button {
+    background: linear-gradient(45deg, #4CAF50, #66BB6A); /* Green gradient */
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border-radius: 50px; /* Rounded for modern look */
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite; /* Pledge-themed pulse animation */
+}
+#hero button:hover {
+    background: linear-gradient(45deg, #388E3C, #4CAF50); /* Darker green on hover */
+    transform: scale(1.05); /* Slight grow on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Keyframe Animations */
+@keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* KPIs Section */
+#kpis {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%); /* Green gradient */
+    color: white;
+    font-weight: bold;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+#kpis div {
+    margin: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+#kpis div:hover {
+    transform: translateY(-5px); /* Subtle lift on hover */
+}
+#kpis div::before {
+    content: '🌍'; /* Earth icon */
+    margin-right: 8px;
+    font-size: 1.5rem;
+}
+
+/* Why Section */
+#why {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f8e9 100%); /* White to light green */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    animation: fadeInUp 1.5s ease-in-out; /* Fade-in animation */
+}
+#why h2 {
+    color: #2E7D32; /* Dark green */
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+#why ul {
+    list-style: none;
+    padding: 0;
+}
+#why li {
+    margin: 15px 0;
+    padding-left: 25px;
+    text-align: left;
+    position: relative;
+    font-size: 1.1rem;
+}
+#why li::before {
+    content: '🌱'; /* Leaf icon */
+    position: absolute;
+    left: 0;
+    font-size: 1.5rem;
+}
+
+/* Form Section */
+#form-section {
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #ffffff 0%, #e8f5e8 100%); /* White to green */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 1.5s ease-in-out;
+}
+#pledge-form h2 {
+    color: #2E7D32;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+#pledge-form label {
+    display: block;
+    margin: 12px 0 8px;
+    font-weight: bold;
+    color: #388E3C;
+}
+#pledge-form input, #pledge-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 2px solid #c8e6c9; /* Light green border */
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+#pledge-form input:focus, #pledge-form select:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.3);
+    outline: none;
+}
+#pledge-form fieldset {
+    border: 2px solid #4CAF50;
+    border-radius: 8px;
+    margin: 25px 0;
+    padding: 15px;
+    background: #f9f9f9;
+}
+#pledge-form legend {
+    color: #2E7D32;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+#pledge-form button[type="submit"] {
+    background: linear-gradient(45deg, #4CAF50, #66BB6A);
+    color: white;
+    border: none;
+    padding: 18px;
+    width: 100%;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    animation: pulse 3s infinite; /* Subtle pulse for engagement */
+}
+#pledge-form button[type="submit"]:hover {
+    background: linear-gradient(45deg, #388E3C, #4CAF50);
+    transform: scale(1.02);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+.privacy-note {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: -12px;
+    margin-bottom: 18px;
+    font-style: italic;
+}
+
+/* Certificate Modal */
+#certificate {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ffffff 0%, #e8f5e8 100%);
+    padding: 40px;
+    border: 4px solid #4CAF50;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    z-index: 1000;
+    max-width: 550px;
+    width: 90%;
+    font-family: 'Georgia', serif;
+    animation: modalPop 0.5s ease-out; /* Pop-in animation */
+}
+#certificate h2 {
+    color: #2E7D32;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    text-decoration: underline;
+}
+#certificate h3 {
+    color: #4CAF50;
+    font-size: 1.4rem;
+    margin: 12px 0;
+}
+#certificate p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+#certificate button {
+    background: linear-gradient(45deg, #4CAF50, #66BB6A);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 12px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+#certificate button:hover {
+    background: linear-gradient(45deg, #388E3C, #4CAF50);
+    transform: scale(1.05);
+}
+
+/* Pledge Wall */
+#pledge-wall-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #ffffff 0%, #f1f8e9 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    animation: fadeInUp 1.5s ease-in-out;
+}
+#pledge-wall-section h2 {
+    color: #2E7D32;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+#pledge-wall {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+#pledge-wall th, #pledge-wall td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+#pledge-wall th {
+    background: linear-gradient(90deg, #4CAF50 0%, #81C784 100%);
+    color: white;
+    font-weight: bold;
+}
+#pledge-wall tr:nth-child(even) {
+    background: #f9f9f9;
+}
+#pledge-wall tr:hover {
+    background: #e8f5e8; /* Light green on hover */
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(90deg, #2E7D32 0%, #388E3C 100%);
+    color: white;
+    font-size: 0.95rem;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Additional Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modalPop {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #hero h1 {
+        font-size: 2.2rem;
+    }
+    #hero p {
+        font-size: 1.1rem;
+    }
+    #hero button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    #kpis {
+        flex-direction: column;
+        padding: 20px;
+    }
+    #pledge-form {
+        padding: 20px;
+    }
+    #certificate {
+        padding: 25px;
+    }
+    #pledge-wall {
+        font-size: 0.9rem;
+    }
+}
